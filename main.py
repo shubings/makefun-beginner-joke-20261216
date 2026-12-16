@@ -1,33 +1,43 @@
-"""Deterministic make.fun text entry (stdlib only).
+"""One-Liner Laughs entry: a single funny excuse, written deterministically.
 
-Writes the one-liner to entry.txt in $MAKEFUN_OUTPUT_DIR when set,
-otherwise /output/entry.txt, falling back to ./entry.txt.
-
-Entry: a one-sentence excuse joke whose final phrase reframes a GPS
-recalculating as couples therapy, so the twist lands on first read.
+The program writes the entry line to entry.txt inside
+$MAKEFUN_OUTPUT_DIR when that variable is set, otherwise to
+/output/entry.txt, and falls back to ./entry.txt if needed.
+Stdlib only, no randomness, no network.
 """
+
 import os
 from pathlib import Path
 
-ENTRY = "Sorry I'm late — my GPS said “recalculating” so many times I thought we were in couples therapy."
+# The joke: a GPS that keeps "recalculating" reframed, in the final
+# phrase, as a couple working through their problems in therapy.
+# One sentence, light humour, twist saved for the last words.
+ENTRY_LINE = (
+    "Sorry I'm late — my GPS said “recalculating” so many times "
+    "I thought we were in couples therapy."
+)
+
+
+def candidate_paths():
+    """Yield output locations in order of preference."""
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if configured:
+        yield Path(configured) / "entry.txt"
+    yield Path("/output/entry.txt")
+    yield Path("./entry.txt")
 
 
 def main() -> None:
-    text = ENTRY + "\n"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    candidates = []
-    if out_dir:
-        candidates.append(Path(out_dir) / "entry.txt")
-    candidates.append(Path("/output/entry.txt"))
-    candidates.append(Path("./entry.txt"))
-    for path in candidates:
+    payload = ENTRY_LINE + "\n"
+    last_error = None
+    for target in candidate_paths():
         try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(payload, encoding="utf-8")
             return
-        except OSError:
-            continue
-    raise OSError("could not write entry.txt to any candidate path")
+        except OSError as error:  # try the next location
+            last_error = error
+    raise OSError("could not write entry.txt anywhere") from last_error
 
 
 if __name__ == "__main__":
