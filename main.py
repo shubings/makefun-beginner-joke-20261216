@@ -2,6 +2,9 @@
 
 Writes the one-liner to entry.txt in $MAKEFUN_OUTPUT_DIR when set,
 otherwise /output/entry.txt, falling back to ./entry.txt.
+
+Entry: a one-sentence excuse joke whose final phrase reframes a GPS
+recalculating as couples therapy, so the twist lands on first read.
 """
 import os
 from pathlib import Path
