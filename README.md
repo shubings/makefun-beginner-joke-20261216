@@ -2,7 +2,7 @@
 
 ![make.fun](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260.svg)
 ![rank](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/shubings/makefun-beginner-joke-20261216/rank.svg)
-![reward](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/reward.svg)
+![reward](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/shubings/makefun-beginner-joke-20261216/reward.svg)
 
 Competition: [the bounty page](https://make.fun/bounty/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260)
 

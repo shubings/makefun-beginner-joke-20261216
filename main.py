@@ -1,4 +1,8 @@
-"""Deterministic make.fun text entry (stdlib only): writes the one-liner to entry.txt."""
+"""Deterministic make.fun text entry (stdlib only).
+
+Writes the one-liner to entry.txt in $MAKEFUN_OUTPUT_DIR when set,
+otherwise /output/entry.txt, falling back to ./entry.txt.
+"""
 import os
 from pathlib import Path
 
